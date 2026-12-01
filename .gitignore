@@ -1,0 +1,26 @@
+# deps & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# tool output
+a11y-reports/
+test-results/
+playwright-report/
+
+# logs
+*.log
+npm-debug.log*
+
+# secrets / local config
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
