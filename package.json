@@ -1,0 +1,53 @@
+{
+  "name": "a11y-trace-mcp",
+  "version": "0.0.0",
+  "description": "Local MCP server that audits web pages for accessibility issues, adds a keyboard/focus audit, and maps issues back to Angular/Vue source files.",
+  "type": "module",
+  "bin": {
+    "a11y-trace-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts --passWithNoTests"
+  },
+  "keywords": [
+    "mcp",
+    "accessibility",
+    "a11y",
+    "axe-core",
+    "wcag",
+    "angular",
+    "vue"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "axe-core": "^4.14.1",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.65.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

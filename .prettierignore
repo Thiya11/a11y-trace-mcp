@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+a11y-reports/
+package-lock.json
+tests/fixtures/
+SPEC.md
+CLAUDE.md
