@@ -1,0 +1,17 @@
+<form class="login-form">
+  <input id="username" type="text" placeholder="Username" />
+  <input type="password" name="password" />
+  <p class="hint">At least 8 characters</p>
+  <button class="icon-btn" type="button">
+    <svg width="16" height="16" aria-hidden="true"></svg>
+  </button>
+  <button type="submit" class="primary">Sign in</button>
+</form>
+<ul class="footer-links">
+  @for (link of links; track link.label) {
+    <li>
+      <img class="link-icon" [src]="link.icon" />
+      <span>{{ link.label }}</span>
+    </li>
+  }
+</ul>
