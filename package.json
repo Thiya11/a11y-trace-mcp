@@ -1,18 +1,44 @@
 {
   "name": "a11y-trace-mcp",
   "version": "0.0.0",
-  "description": "Local MCP server that audits web pages for accessibility issues, adds a keyboard/focus audit, and maps issues back to Angular/Vue source files.",
+  "description": "Local MCP server that audits web pages for accessibility (axe-core), finds keyboard and focus problems, maps issues back to Angular/Vue source lines, and exports Excel/Markdown reports.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "axe-core",
+    "keyboard",
+    "focus",
+    "angular",
+    "vue",
+    "playwright"
+  ],
+  "homepage": "https://thiya11.github.io/a11y-trace-mcp/",
+  "bugs": {
+    "url": "https://github.com/Thiya11/a11y-trace-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thiya11/a11y-trace-mcp.git"
+  },
+  "license": "MIT",
+  "author": "a11y-trace-mcp contributors",
   "type": "module",
   "bin": {
     "a11y-trace-mcp": "dist/server.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "prebuild": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch",
     "lint": "eslint .",
@@ -20,19 +46,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "vitest run --config vitest.e2e.config.ts --passWithNoTests"
+    "test:e2e": "vitest run --config vitest.e2e.config.ts --passWithNoTests",
+    "prepack": "npm run build"
   },
-  "keywords": [
-    "mcp",
-    "accessibility",
-    "a11y",
-    "axe-core",
-    "wcag",
-    "angular",
-    "vue"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "axe-core": "^4.14.1",
