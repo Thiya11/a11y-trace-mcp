@@ -1,6 +1,9 @@
-// Merges saved AuditResults into one report: dedupe by id, sort by severity, renumber.
+// Merges saved AuditResults into one report: dedupe by page + id, sort by severity, renumber.
 import type { AuditResult, Issue, IssueDraft, Summary } from '../types.js';
 import { sortAndNumber, summarize } from './report.js';
+
+/** An issue in a merged report, plus the page (the result's `url`) it was found on. */
+export type ReportIssue = Issue & { page: string };
 
 export type ReportSource = {
   url: string;
@@ -15,7 +18,7 @@ export type MergedReport = {
   generatedAt: string;
   sources: ReportSource[];
   summary: Summary;
-  issues: Issue[];
+  issues: ReportIssue[];
   notes: string[];
 };
 
@@ -35,24 +38,29 @@ export function mergeResults(
   results: readonly AuditResult[],
   options: { generatedAt: string; title?: string },
 ): MergedReport {
-  // Position: first time an id appears, in the order the files were given.
+  // The same issue on the same page is a duplicate (e.g. audit + keyboard_audit, or a re-run).
+  // The same rule + selector on different pages is not: ids have no URL in them.
+  const keyOf = (page: string, id: string): string => JSON.stringify([page, id]);
+
+  // Position: first time a key appears, in the order the files were given.
   const order: string[] = [];
   // Content: the copy from the newest result wins (latest screenshot and source mapping).
-  const newest = new Map<string, { issue: Issue; time: number }>();
+  const newest = new Map<string, { issue: Issue; page: string; time: number }>();
 
   for (const result of results) {
     const time = timeOf(result);
     for (const issue of result.issues) {
-      const seen = newest.get(issue.id);
-      if (!seen) order.push(issue.id);
-      if (!seen || time >= seen.time) newest.set(issue.id, { issue, time });
+      const key = keyOf(result.url, issue.id);
+      const seen = newest.get(key);
+      if (!seen) order.push(key);
+      if (!seen || time >= seen.time) newest.set(key, { issue, page: result.url, time });
     }
   }
 
-  const drafts: IssueDraft[] = order.map((id) => {
-    const { issue } = newest.get(id) as { issue: Issue };
+  const drafts: (IssueDraft & { page: string })[] = order.map((key) => {
+    const { issue, page } = newest.get(key) as { issue: Issue; page: string };
     const { sNo, ...draft } = issue; // sNo is renumbered below
-    return { ...draft, wcag: [...draft.wcag] };
+    return { ...draft, wcag: [...draft.wcag], page };
   });
   const issues = sortAndNumber(drafts);
 

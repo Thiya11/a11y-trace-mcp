@@ -301,19 +301,19 @@ Plus `updatedResultFile` (string | null) — the result file that was updated, i
 **How it works:**
 
 1. Read each result file; merge issues (audit + keyboard) into one list.
-2. Remove duplicates by `id`; sort by severity; re-number `sNo` for the report (screenshot paths stay as saved).
+2. Remove duplicates — same page (`url`) **and** same `id`; the copy from the newest result wins. The same `id` on different pages stays as separate rows. Sort by severity; re-number `sNo` for the report (screenshot paths stay as saved).
 3. Write the requested formats into `./a11y-reports/`, named `report-<YYYYMMDD-HHmm>.<ext>`.
    **Excel layout (`exceljs`):**
 
 - **Sheet 1 – Summary:** title, URL(s), date, axe version, issue counts per severity, total, notes.
-- **Sheet 2 – Issues:** one row per issue — S.No, Severity, Rule, WCAG, Issue, Solution, Reference (clickable link), Element ID, Selector, Element Code, Source File, Confidence, Found By, Screenshot (embedded image).
+- **Sheet 2 – Issues:** one row per issue — S.No, Page (audited URL), Severity, Rule, WCAG, Issue, Solution, Reference (clickable link), Element ID, Selector, Element Code, Source File, Confidence, Found By, Screenshot (embedded image).
   - Header row frozen and filterable.
   - Severity cell coloured: critical = red, serious = orange, moderate = yellow, minor = grey.
 - **Sheet 3 – Focus Order:** only if a keyboard result is included — step number + selector from `focusPath`.
   **Markdown layout:**
 
 - Title, date, summary table (counts per severity), notes.
-- One section per issue: severity, issue, solution, reference link, selector, source file, element code in a code block, screenshot as a relative image link.
+- One section per issue: page, severity, issue, solution, reference link, selector, source file, element code in a code block, screenshot as a relative image link.
   **Returns:**
 
 ```json

@@ -8,9 +8,11 @@ const rank = (severity: Severity): number => SEVERITY_ORDER.indexOf(severity);
 
 /**
  * Sort by severity (critical first), keeping the original order within a severity,
- * then number 1, 2, 3… Does not change the input.
+ * then number 1, 2, 3… Does not change the input. Extra fields on the drafts are kept.
  */
-export function sortAndNumber(drafts: readonly IssueDraft[]): Issue[] {
+export function sortAndNumber<T extends IssueDraft>(
+  drafts: readonly T[],
+): (T & Pick<Issue, 'sNo'>)[] {
   // Array.prototype.toSorted is stable, so equal severities keep their order.
   return drafts
     .toSorted((a, b) => rank(a.severity) - rank(b.severity))

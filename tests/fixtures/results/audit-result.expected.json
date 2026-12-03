@@ -1,5 +1,6 @@
 {
   "totalIssues": 4,
+  "page": "http://localhost:4200/login",
   "sheets": ["Summary", "Issues"],
   "issueRows": [
     { "sNo": 1, "severity": "critical", "rule": "button-name", "screenshot": "image" },

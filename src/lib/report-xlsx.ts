@@ -1,7 +1,7 @@
 // Excel report (SPEC section 4, export_report): Summary + Issues sheets.
 import ExcelJS from 'exceljs';
-import type { Issue, Severity } from '../types.js';
-import type { MergedReport } from './report-merge.js';
+import type { Severity } from '../types.js';
+import type { MergedReport, ReportIssue } from './report-merge.js';
 import { SEVERITY_ORDER } from './report.js';
 
 export type ScreenshotImage = { buffer: Buffer; width: number; height: number };
@@ -14,6 +14,7 @@ export const toExcelBuffer = (data: Buffer): ExcelBuffer => data as unknown as E
 
 export const ISSUE_COLUMNS = [
   'S.No',
+  'Page',
   'Severity',
   'Rule',
   'WCAG',
@@ -29,10 +30,13 @@ export const ISSUE_COLUMNS = [
   'Screenshot',
 ] as const;
 
-const COLUMN_WIDTHS = [6, 11, 20, 10, 40, 60, 40, 14, 30, 50, 34, 11, 10, 36];
-const SEVERITY_COL = 2;
-const REFERENCE_COL = 7;
-const SCREENSHOT_COL = 14;
+const COLUMN_WIDTHS = [6, 30, 11, 20, 10, 40, 60, 40, 14, 30, 50, 34, 11, 10, 36];
+// 1-based column numbers, looked up by header so they follow the column order above.
+const columnOf = (header: (typeof ISSUE_COLUMNS)[number]): number =>
+  ISSUE_COLUMNS.indexOf(header) + 1;
+const SEVERITY_COL = columnOf('Severity');
+const REFERENCE_COL = columnOf('Reference');
+const SCREENSHOT_COL = columnOf('Screenshot');
 
 /** Severity cell fills (ARGB): critical red, serious orange, moderate yellow, minor grey. */
 export const SEVERITY_FILLS: Record<Severity, string> = {
@@ -65,9 +69,10 @@ export function scaleToFit(
 
 const isWebLink = (url: string): boolean => /^https?:\/\//i.test(url);
 
-function issueRowValues(issue: Issue): ExcelJS.CellValue[] {
+function issueRowValues(issue: ReportIssue): ExcelJS.CellValue[] {
   return [
     issue.sNo,
+    issue.page,
     issue.severity,
     issue.rule,
     issue.wcag.join(', '),
