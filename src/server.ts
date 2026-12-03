@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import type { AuditDeps } from './lib/audit.js';
+import { runInstallBrowser } from './lib/install-browser.js';
 import { registerAuditTool } from './tools/audit.js';
 import { registerExportReportTool } from './tools/export-report.js';
 import { registerKeyboardAuditTool } from './tools/keyboard-audit.js';
@@ -51,8 +52,20 @@ function isEntryPoint(): boolean {
 }
 
 if (isEntryPoint()) {
-  main().catch((error: unknown) => {
-    console.error(`${SERVER_NAME} failed to start:`, error);
-    process.exit(1);
-  });
+  const [command, ...rest] = process.argv.slice(2);
+  if (command === 'install-browser') {
+    // `npx -y a11y-trace-mcp install-browser`: one-time Chromium download, then exit.
+    runInstallBrowser(rest).then(
+      (code) => process.exit(code),
+      (error: unknown) => {
+        console.error(`${SERVER_NAME} install-browser failed:`, error);
+        process.exit(1);
+      },
+    );
+  } else {
+    main().catch((error: unknown) => {
+      console.error(`${SERVER_NAME} failed to start:`, error);
+      process.exit(1);
+    });
+  }
 }

@@ -17,7 +17,9 @@ export type LoadOptions = {
 export function describeLaunchFailure(error: unknown): Error {
   const message = error instanceof Error ? error.message : String(error);
   if (/Executable doesn't exist|playwright install/i.test(message)) {
-    return new UserFacingError('Run `npx playwright install chromium`.');
+    return new UserFacingError(
+      'Run `npx -y a11y-trace-mcp install-browser` to download the matching Chromium.',
+    );
   }
   return error instanceof Error ? error : new Error(message);
 }
