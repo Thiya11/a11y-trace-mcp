@@ -25,7 +25,11 @@
     "url": "git+https://github.com/Thiya11/a11y-trace-mcp.git"
   },
   "license": "MIT",
-  "author": "a11y-trace-mcp contributors",
+  "author": {
+    "name": "Thiyagu Arunachalam",
+    "url": "https://github.com/Thiya11"
+  },
+  "contributors": [],
   "type": "module",
   "bin": {
     "a11y-trace-mcp": "dist/server.js"

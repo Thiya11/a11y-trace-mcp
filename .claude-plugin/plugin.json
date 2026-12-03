@@ -3,8 +3,8 @@
   "displayName": "a11y-trace",
   "description": "Accessibility audits for local web apps: axe-core audit, keyboard/focus audit, mapping issues to Angular/Vue source lines, and Excel/Markdown reports. Runs locally via the a11y-trace-mcp MCP server.",
   "author": {
-    "name": "a11y-trace-mcp contributors",
-    "url": "https://github.com/Thiya11/a11y-trace-mcp"
+    "name": "Thiyagu Arunachalam",
+    "url": "https://github.com/Thiya11"
   },
   "homepage": "https://thiya11.github.io/a11y-trace-mcp/",
   "repository": "https://github.com/Thiya11/a11y-trace-mcp",

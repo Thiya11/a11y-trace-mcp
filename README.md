@@ -133,6 +133,16 @@ The e2e suite starts the fixture apps in `tests/fixtures/apps/` (installed autom
 
 See [`SPEC.md`](SPEC.md) for the design and [`CLAUDE.md`](CLAUDE.md) for the project rules.
 
+## Contributors
+
+Created and maintained by **[Thiyagu Arunachalam](https://github.com/Thiya11)**.
+
+Thanks to everyone who helps improve a11y-trace-mcp:
+
+<!-- Add yourself in your first PR: - [Your Name](https://github.com/your-username) — what you worked on -->
+
+- _Your name here — contributions are welcome!_
+
 ## License
 
 [MIT](LICENSE)
