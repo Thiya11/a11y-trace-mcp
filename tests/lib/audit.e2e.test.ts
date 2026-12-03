@@ -222,7 +222,9 @@ describe('errors', () => {
         projectDir,
         launchBrowser,
       }),
-    ).rejects.toThrow('Run `npx playwright install chromium`.');
+    ).rejects.toThrow(
+      'Run `npx -y a11y-trace-mcp install-browser` to download the matching Chromium.',
+    );
   });
 });
 
