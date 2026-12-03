@@ -173,6 +173,31 @@ describe('mergeResults', () => {
     expect(mergeResults([a], { generatedAt: GENERATED }).generatedAt).toBe(GENERATED);
   });
 
+  it('has no focus paths without a keyboard result', () => {
+    const a = result('http://a', '2026-12-01T09:00:00+09:00', []);
+    expect(mergeResults([a], { generatedAt: GENERATED }).focusPaths).toEqual([]);
+  });
+
+  it('keeps the newest focus path per page', () => {
+    const olderKeyboard = result('http://a', '2026-12-01T09:00:00+09:00', [], {
+      focusPath: ['#old'],
+    });
+    const newerKeyboard = result('http://a', '2026-12-02T09:00:00+09:00', [], {
+      focusPath: ['#x', '#y'],
+    });
+    const otherPage = result('http://b', '2026-12-01T09:00:00+09:00', [], {
+      focusPath: ['#b1'],
+    });
+    const axeOnly = result('http://c', '2026-12-03T09:00:00+09:00', []);
+    const report = mergeResults([newerKeyboard, axeOnly, olderKeyboard, otherPage], {
+      generatedAt: GENERATED,
+    });
+    expect(report.focusPaths).toEqual([
+      { page: 'http://a', auditedAt: '2026-12-02T09:00:00+09:00', steps: ['#x', '#y'] },
+      { page: 'http://b', auditedAt: '2026-12-01T09:00:00+09:00', steps: ['#b1'] },
+    ]);
+  });
+
   it('does not change the input results', () => {
     const a = result('http://a', '2026-12-01T09:00:00+09:00', [
       issue('r::#2', 'minor', { sNo: 1 }),
