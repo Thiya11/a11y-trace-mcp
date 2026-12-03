@@ -1,0 +1,4 @@
+{
+  "rules": ["focus-hidden"],
+  "focusPath": ["#skip", "#search", "#covered"]
+}

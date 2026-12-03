@@ -1,0 +1,4 @@
+{
+  "rules": ["keyboard-unreachable"],
+  "focusPath": ["#save"]
+}

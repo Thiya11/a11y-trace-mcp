@@ -1,0 +1,4 @@
+{
+  "rules": [],
+  "focusPath": ["#home", "#name", "#email", "#send", "body > main > p > a"]
+}

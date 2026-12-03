@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Widget (keyboard trap)</title>
+    <style>
+      body { font-family: sans-serif; color: #1a1a1a; background: #ffffff; margin: 2rem; }
+      label, input, button { display: block; margin: 0.25rem 0; }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Settings</h1>
+      <button id="before" type="button">Before</button>
+      <div id="widget">
+        <button id="trap-a" type="button">Option A</button>
+        <button id="trap-b" type="button">Option B</button>
+      </div>
+      <button id="after" type="button">After</button>
+    </main>
+    <script>
+      // Broken widget: Tab and Shift+Tab only ever switch between A and B.
+      const a = document.getElementById('trap-a');
+      const b = document.getElementById('trap-b');
+      document.getElementById('widget').addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        event.preventDefault();
+        (document.activeElement === a ? b : a).focus();
+      });
+    </script>
+  </body>
+</html>

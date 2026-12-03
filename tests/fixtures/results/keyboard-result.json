@@ -1,0 +1,28 @@
+{
+  "url": "http://localhost:4200/login",
+  "auditedAt": "2026-12-03T09:10:00+09:00",
+  "axeVersion": "n/a",
+  "summary": { "critical": 0, "serious": 1, "moderate": 0, "minor": 0, "total": 1 },
+  "issues": [
+    {
+      "sNo": 1,
+      "id": "focus-not-visible::#password",
+      "severity": "serious",
+      "rule": "focus-not-visible",
+      "wcag": ["2.4.7"],
+      "issue": "No visible focus indicator: the element looks the same when it has keyboard focus.",
+      "solution": "Add a visible :focus-visible style (e.g. outline: 2px solid; outline-offset: 2px). Don't remove the outline without a replacement.",
+      "referenceUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "elementId": "password",
+      "selector": "#password",
+      "elementCode": "<input id=\"password\" type=\"password\">",
+      "screenshot": null,
+      "sourceFile": null,
+      "sourceConfidence": null,
+      "foundBy": "keyboard"
+    }
+  ],
+  "resultFile": "a11y-reports/results/20261203-0910.json",
+  "focusPath": ["#email", "#password", "form > button.icon-btn"],
+  "notes": []
+}

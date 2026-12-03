@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search (hidden focus)</title>
+    <style>
+      body { font-family: sans-serif; color: #1a1a1a; background: #ffffff; margin: 2rem; }
+      label, input, button { display: block; margin: 0.25rem 0; }
+      #skip { position: absolute; left: -9999px; }
+      #covered { position: fixed; bottom: 30px; left: 30px; }
+      #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; z-index: 10; background: #222; color: #fff; padding: 1rem; }
+    </style>
+  </head>
+  <body>
+    <a id="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <h1>Search</h1>
+      <label for="search">Search the site</label>
+      <input id="search" type="search" />
+      <button id="covered" type="button">Help</button>
+    </main>
+    <div id="cookie-banner">We use cookies to improve this site.</div>
+  </body>
+</html>

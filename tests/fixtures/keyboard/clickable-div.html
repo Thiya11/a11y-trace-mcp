@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products (clickable div)</title>
+    <style>
+      body { font-family: sans-serif; color: #1a1a1a; background: #ffffff; margin: 2rem; }
+      label, input, button { display: block; margin: 0.25rem 0; }
+      .card { cursor: pointer; padding: 1rem; border: 1px solid #333; width: 12rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Products</h1>
+      <div id="open-card" class="card" onclick="this.textContent = 'Opened'">Open details</div>
+      <button id="save" type="button">Save</button>
+    </main>
+  </body>
+</html>

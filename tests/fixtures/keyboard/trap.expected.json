@@ -1,0 +1,4 @@
+{
+  "rules": ["keyboard-trap"],
+  "focusPath": ["#before", "#trap-a", "#trap-b"]
+}
