@@ -1,8 +1,8 @@
 {
   "framework": "angular",
   "elements": [
-    { "selector": ".brand-logo", "component": "App", "sourceFile": "src/app/app.ts:10" },
-    { "selector": "#help-link", "component": "App", "sourceFile": "src/app/app.ts:12" },
+    { "selector": ".brand-logo", "component": "App", "sourceFile": "src/app/app.ts:11" },
+    { "selector": "#help-link", "component": "App", "sourceFile": "src/app/app.ts:13" },
     { "selector": "#username", "component": "LoginForm", "sourceFile": "src/app/login/login-form.html:2" },
     { "selector": "input[type=\"password\"]", "component": "LoginForm", "sourceFile": "src/app/login/login-form.html:3" },
     { "selector": ".hint", "component": "LoginForm", "sourceFile": "src/app/login/login-form.html:4" },
