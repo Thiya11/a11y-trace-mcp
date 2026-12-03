@@ -89,6 +89,12 @@ a11y-reports/
 
 **Excel report:** a _Summary_ sheet (counts per severity, audited pages, notes), an _Issues_ sheet (one row per issue, coloured severity, clickable references, embedded screenshots, frozen and filterable header) and, after a keyboard audit, a _Focus Order_ sheet.
 
+![Issues sheet of an Excel report: one row per issue with page, coloured severity, rule, WCAG criterion, issue, solution and reference link](docs/images/excel-issues.png)
+
+![Summary sheet of an Excel report: audited pages, axe version, result files and issue counts per severity](docs/images/excel-summary.png)
+
+_Report for a real audit (`audit` + `keyboard_audit`) of the [kitsunechaos.com](https://kitsunechaos.com) homepage._
+
 ## Tools
 
 | Tool             | Input                                                                                                                                      | Notes                                        |
