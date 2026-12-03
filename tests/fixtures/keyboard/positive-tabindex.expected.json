@@ -1,0 +1,4 @@
+{
+  "rules": ["focus-order"],
+  "focusPath": ["#third", "#first", "#second"]
+}

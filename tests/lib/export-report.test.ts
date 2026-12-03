@@ -81,6 +81,22 @@ describe('exportReport', () => {
     }
   });
 
+  it('adds the Focus Order sheet when a keyboard result is included', async () => {
+    const keyboardFile = 'a11y-reports/results/20261203-0910.json';
+    await cp(join(RESULTS, 'keyboard-result.json'), join(projectDir, keyboardFile));
+    const out = await exportReport(
+      { resultFiles: [RESULT_FILE, keyboardFile], formats: ['xlsx', 'md'] },
+      { projectDir, now: NOW },
+    );
+    expect(out.totalIssues).toBe(5);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(toExcelBuffer(await readFile(join(projectDir, out.files[0] ?? ''))));
+    expect(wb.worksheets.map((ws) => ws.name)).toEqual(['Summary', 'Issues', 'Focus Order']);
+    expect(wb.getWorksheet('Focus Order')?.actualRowCount).toBe(4);
+    const md = await readFile(join(projectDir, out.files[1] ?? ''), 'utf8');
+    expect(md).toContain('## Focus order');
+  });
+
   it('writes only the requested format', async () => {
     const out = await exportReport(
       { resultFiles: [RESULT_FILE], formats: ['md'] },

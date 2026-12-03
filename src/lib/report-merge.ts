@@ -12,6 +12,9 @@ export type ReportSource = {
   resultFile: string;
 };
 
+/** A keyboard_audit focus path for one page. */
+export type ReportFocusPath = { page: string; auditedAt: string; steps: string[] };
+
 /** Everything the Excel and Markdown writers need. */
 export type MergedReport = {
   title: string;
@@ -20,6 +23,8 @@ export type MergedReport = {
   summary: Summary;
   issues: ReportIssue[];
   notes: string[];
+  /** Newest keyboard focus path per page, in the order pages first appear. Empty without keyboard results. */
+  focusPaths: ReportFocusPath[];
 };
 
 /** SPEC default title = the audited URL; with several, the first URL plus `(+N more)`. */
@@ -33,6 +38,22 @@ const timeOf = (result: AuditResult): number => {
   const time = Date.parse(result.auditedAt);
   return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
 };
+
+function newestFocusPaths(results: readonly AuditResult[]): ReportFocusPath[] {
+  const byPage = new Map<string, { path: ReportFocusPath; time: number }>();
+  for (const result of results) {
+    if (!result.focusPath) continue;
+    const time = timeOf(result);
+    const seen = byPage.get(result.url);
+    if (!seen || time >= seen.time) {
+      byPage.set(result.url, {
+        time,
+        path: { page: result.url, auditedAt: result.auditedAt, steps: [...result.focusPath] },
+      });
+    }
+  }
+  return [...byPage.values()].map(({ path }) => path);
+}
 
 export function mergeResults(
   results: readonly AuditResult[],
@@ -76,5 +97,6 @@ export function mergeResults(
     summary: summarize(issues),
     issues,
     notes: [...new Set(results.flatMap((r) => r.notes))],
+    focusPaths: newestFocusPaths(results),
   };
 }

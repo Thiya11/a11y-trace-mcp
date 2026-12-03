@@ -187,3 +187,32 @@ describe('buildXlsxReport', () => {
     expect(wb.getWorksheet('Issues')?.getCell('H2').value).toBe('javascript:alert(1)');
   });
 });
+
+describe('Focus Order sheet', () => {
+  it('is left out when no keyboard result is included', () => {
+    expect(workbook.getWorksheet('Focus Order')).toBeUndefined();
+  });
+
+  it('lists page, step and selector for each keyboard focus path', async () => {
+    const keyboard = JSON.parse(
+      await readFile(join(RESULTS, 'keyboard-result.json'), 'utf8'),
+    ) as AuditResult;
+    const axe = JSON.parse(
+      await readFile(join(RESULTS, 'audit-result.json'), 'utf8'),
+    ) as AuditResult;
+    const merged = mergeResults([axe, keyboard], { generatedAt: '2026-12-03T10:00:00+09:00' });
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(toExcelBuffer(await buildXlsxReport(merged, new Map())));
+    expect(wb.worksheets.map((ws) => ws.name)).toEqual(['Summary', 'Issues', 'Focus Order']);
+    const ws = wb.getWorksheet('Focus Order');
+    const rows: unknown[][] = [];
+    ws?.eachRow((row) => rows.push((row.values as unknown[]).slice(1)));
+    expect(rows).toEqual([
+      ['Page', 'Step', 'Selector'],
+      ['http://localhost:4200/login', 1, '#email'],
+      ['http://localhost:4200/login', 2, '#password'],
+      ['http://localhost:4200/login', 3, 'form > button.icon-btn'],
+    ]);
+    expect(ws?.views[0]).toMatchObject({ state: 'frozen', ySplit: 1 });
+  });
+});

@@ -97,3 +97,24 @@ describe('renderMarkdownReport', () => {
     expect(md).toContain('Screenshot not found');
   });
 });
+
+describe('focus order section', () => {
+  it('is left out when no keyboard result is included', () => {
+    expect(md).not.toContain('## Focus order');
+  });
+
+  it('lists each focus path as a numbered list', async () => {
+    const keyboard = JSON.parse(
+      await readFile(join(RESULTS, 'keyboard-result.json'), 'utf8'),
+    ) as AuditResult;
+    const merged = mergeResults([keyboard], { generatedAt: '2026-12-03T10:00:00+09:00' });
+    const text = renderMarkdownReport(merged, new Set());
+    expect(text).toContain(
+      '## Focus order\n\n' +
+        '**Page:** `http://localhost:4200/login` (audited 2026-12-03T09:10:00+09:00)\n\n' +
+        '1. `#email`\n' +
+        '2. `#password`\n' +
+        '3. `form > button.icon-btn`\n',
+    );
+  });
+});

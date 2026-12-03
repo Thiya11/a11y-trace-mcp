@@ -6,6 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import type { AuditDeps } from './lib/audit.js';
 import { registerAuditTool } from './tools/audit.js';
 import { registerExportReportTool } from './tools/export-report.js';
+import { registerKeyboardAuditTool } from './tools/keyboard-audit.js';
 
 const SERVER_NAME = 'a11y-trace-mcp';
 
@@ -27,6 +28,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
   const deps: AuditDeps = { ...options, projectDir: options.projectDir ?? process.cwd() };
   registerAuditTool(server, deps);
   registerExportReportTool(server, deps);
+  registerKeyboardAuditTool(server, deps);
   return server;
 }
 

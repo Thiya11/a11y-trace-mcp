@@ -1,0 +1,4 @@
+{
+  "rules": ["focus-not-visible"],
+  "focusPath": ["#email", "#subscribe"]
+}

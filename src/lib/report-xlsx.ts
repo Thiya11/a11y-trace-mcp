@@ -174,6 +174,20 @@ function addIssuesSheet(
   }
 }
 
+/** Sheet 3: one row per Tab stop from each keyboard_audit focusPath. */
+function addFocusOrderSheet(workbook: ExcelJS.Workbook, report: MergedReport): void {
+  const ws = workbook.addWorksheet('Focus Order', { views: [{ state: 'frozen', ySplit: 1 }] });
+  ws.columns = [
+    { header: 'Page', width: 40 },
+    { header: 'Step', width: 8 },
+    { header: 'Selector', width: 60 },
+  ];
+  ws.getRow(1).font = { bold: true };
+  for (const path of report.focusPaths) {
+    path.steps.forEach((selector, index) => ws.addRow([path.page, index + 1, selector]));
+  }
+}
+
 /** Builds the workbook in memory and returns the .xlsx bytes. */
 export async function buildXlsxReport(
   report: MergedReport,
@@ -183,5 +197,6 @@ export async function buildXlsxReport(
   workbook.creator = 'a11y-trace-mcp';
   addSummarySheet(workbook, report);
   addIssuesSheet(workbook, report, screenshots);
+  if (report.focusPaths.length > 0) addFocusOrderSheet(workbook, report);
   return Buffer.from(await workbook.xlsx.writeBuffer());
 }

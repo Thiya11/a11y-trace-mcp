@@ -140,5 +140,13 @@ export function renderMarkdownReport(
   for (const issue of report.issues) {
     out.push(issueSection(issue, availableScreenshots.has(issue.sNo)), '');
   }
+  if (report.focusPaths.length > 0) {
+    out.push('## Focus order', '');
+    for (const path of report.focusPaths) {
+      out.push(`**Page:** ${inlineCode(path.page)} (audited ${path.auditedAt})`, '');
+      path.steps.forEach((selector, index) => out.push(`${index + 1}. ${inlineCode(selector)}`));
+      out.push('');
+    }
+  }
   return out.join('\n');
 }
