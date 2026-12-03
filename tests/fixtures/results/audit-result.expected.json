@@ -1,0 +1,14 @@
+{
+  "totalIssues": 4,
+  "sheets": ["Summary", "Issues"],
+  "issueRows": [
+    { "sNo": 1, "severity": "critical", "rule": "button-name", "screenshot": "image" },
+    { "sNo": 2, "severity": "serious", "rule": "html-has-lang", "screenshot": "image" },
+    { "sNo": 3, "severity": "moderate", "rule": "meta-viewport", "screenshot": "Screenshot not found" },
+    { "sNo": 4, "severity": "minor", "rule": "image-redundant-alt", "screenshot": "" }
+  ],
+  "images": [
+    { "row": 2, "width": 240, "height": 60 },
+    { "row": 3, "width": 60, "height": 40 }
+  ]
+}
