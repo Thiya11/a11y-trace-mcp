@@ -1,6 +1,4 @@
 // The audit flow (SPEC section 4, "audit"): load page -> axe -> issues -> screenshots -> save.
-import { realpath, stat } from 'node:fs/promises';
-import { isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { AuditResult } from '../types.js';
 import { axeResultsToIssues } from './axe-converter.js';
@@ -13,6 +11,7 @@ import {
   type PageSource,
 } from './browser.js';
 import { UserFacingError } from './errors.js';
+import { resolveProjectFile, toForwardSlashes } from './project-path.js';
 import { buildAuditResult } from './report.js';
 import { allocateRun, formatLocalIsoTimestamp, saveAuditResult } from './result-file.js';
 import { captureIssueScreenshots } from './screenshots.js';
@@ -56,28 +55,6 @@ export function checkAuditUrl(url: string): string | null {
     : `Invalid URL: ${url}. Use http(s):// or a file path.`;
 }
 
-/**
- * `\` -> `/` on every OS, so Windows-style paths (common from Windows users and LLMs) also work
- * on Linux/macOS, where `\` would otherwise be read as part of a file name.
- */
-const toForwardSlashes = (path: string): string => path.replaceAll('\\', '/');
-
-/** Absolute path of a file inside the project. Real paths (symlinks resolved) are used only for the check. */
-async function resolveProjectFile(filePath: string, projectDir: string): Promise<string> {
-  const notFound = new UserFacingError(
-    `File not found: ${filePath}. Use a path inside the project.`,
-  );
-  const absolute = resolve(projectDir, toForwardSlashes(filePath));
-  try {
-    const rel = relative(await realpath(projectDir), await realpath(absolute));
-    if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) throw notFound;
-    if (!(await stat(absolute)).isFile()) throw notFound;
-    return absolute;
-  } catch {
-    throw notFound;
-  }
-}
-
 /** Turns the tool's url / filePath / html into something the browser can load, plus the result label. */
 export async function resolvePageSource(
   source: AuditSource,
@@ -90,6 +67,11 @@ export async function resolvePageSource(
   }
   if ('filePath' in source) {
     const file = await resolveProjectFile(source.filePath, projectDir);
+    if (!file) {
+      throw new UserFacingError(
+        `File not found: ${source.filePath}. Use a path inside the project.`,
+      );
+    }
     return {
       kind: 'url',
       url: pathToFileURL(file).href,
