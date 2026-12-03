@@ -28,7 +28,7 @@ describe('server', () => {
   it('lists the audit tool with its inputs', async () => {
     const c = await connect();
     const result = await c.listTools();
-    expect(result.tools.map((t) => t.name)).toEqual(['audit', 'export_report']);
+    expect(result.tools.map((t) => t.name)).toEqual(['audit', 'export_report', 'keyboard_audit']);
     const properties = Object.keys(result.tools[0]?.inputSchema.properties ?? {});
     expect(properties).toEqual(
       expect.arrayContaining([
