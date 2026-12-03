@@ -39,4 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Test-only Angular and Vue apps for map_to_source (not part of the published package).
+      - run: npm ci --prefix tests/fixtures/apps/angular --no-audit --no-fund
+      - run: npm ci --prefix tests/fixtures/apps/vue --no-audit --no-fund
       - run: npm run test:e2e

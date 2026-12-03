@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AuditResult } from '../../src/types.js';
@@ -10,6 +10,7 @@ import {
   loadAuditResult,
   ResultFileError,
   saveAuditResult,
+  updateAuditResult,
 } from '../../src/lib/result-file.js';
 
 // Built from local-time parts so the tests pass in any timezone.
@@ -121,6 +122,32 @@ describe('result files on disk', () => {
       await expect(
         saveAuditResult(projectDir, sampleResult('a11y-reports/results/../../escape.json')),
       ).rejects.toThrow(ResultFileError);
+    });
+  });
+
+  describe('updateAuditResult', () => {
+    it('replaces an existing result file in place', async () => {
+      const result = sampleResult('a11y-reports/results/20261203-0905.json');
+      const written = await saveAuditResult(projectDir, result);
+      const first = result.issues[0];
+      if (!first) throw new Error('fixture has no issues');
+      const mapped: AuditResult = {
+        ...result,
+        issues: [{ ...first, sourceFile: 'src/app/login.html:3', sourceConfidence: 'high' }],
+      };
+      expect(await updateAuditResult(written, mapped)).toBe(written);
+      expect(await loadAuditResult(result.resultFile, projectDir)).toEqual(mapped);
+      // No temporary files are left behind.
+      expect(await readdir(join(projectDir, 'a11y-reports', 'results'))).toEqual([
+        '20261203-0905.json',
+      ]);
+    });
+
+    it('only updates files that already exist', async () => {
+      const path = join(projectDir, 'a11y-reports', 'results', 'missing.json');
+      await expect(updateAuditResult(path, sampleResult('x.json'))).rejects.toThrow(
+        ResultFileError,
+      );
     });
   });
 

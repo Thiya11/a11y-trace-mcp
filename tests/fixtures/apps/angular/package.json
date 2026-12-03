@@ -1,0 +1,24 @@
+{
+  "name": "a11y-trace-fixture-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test fixture for map_to_source. Not part of the published a11y-trace-mcp package.",
+  "scripts": {
+    "build:dev": "ng build --configuration development --output-path dist-dev",
+    "build:prod": "ng build --configuration production --output-path dist-prod"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
+    "typescript": "~6.0.3"
+  }
+}

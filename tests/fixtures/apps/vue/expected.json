@@ -1,0 +1,13 @@
+{
+  "framework": "vue",
+  "elements": [
+    { "selector": ".brand-logo", "component": "App", "sourceFile": "src/App.vue:3" },
+    { "selector": "#help-link", "component": "App", "sourceFile": "src/App.vue:5" },
+    { "selector": "#username", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:11" },
+    { "selector": "input[type=\"password\"]", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:12" },
+    { "selector": ".hint", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:13" },
+    { "selector": ".icon-btn", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:14" },
+    { "selector": "button[type=\"submit\"]", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:17" },
+    { "selector": ".footer-links > li:nth-child(2) > .link-icon", "component": "LoginForm", "sourceFile": "src/components/LoginForm.vue:21" }
+  ]
+}

@@ -7,6 +7,7 @@ import type { AuditDeps } from './lib/audit.js';
 import { registerAuditTool } from './tools/audit.js';
 import { registerExportReportTool } from './tools/export-report.js';
 import { registerKeyboardAuditTool } from './tools/keyboard-audit.js';
+import { registerMapToSourceTool } from './tools/map-to-source.js';
 
 const SERVER_NAME = 'a11y-trace-mcp';
 
@@ -29,6 +30,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
   registerAuditTool(server, deps);
   registerExportReportTool(server, deps);
   registerKeyboardAuditTool(server, deps);
+  registerMapToSourceTool(server, deps);
   return server;
 }
 
