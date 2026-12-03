@@ -243,16 +243,16 @@ Every audit tool returns JSON (`AuditResult`) and saves it to a result file.
 | `url`        | string   | yes      | Page URL — app must run in dev mode (`ng serve` / `npm run dev`)    |
 | `selectors`  | string[] | one of   | Selectors to map                                                    |
 | `resultFile` | string   | one of   | Saved result file; maps every issue's selector and updates the file |
-| `projectDir` | string   | no       | Project root to search; default: current working directory          |
+| `projectDir` | string   | no       | Folder to search, inside the project; default: the project root (where the server runs). `sourceFile` paths are relative to the project root |
 | `timeoutMs`  | number   | no       | Default `30000`                                                     |
 
 **How it works:**
 
 1. Open headless Chromium, load the page.
-2. Detect framework: Angular (`window.ng` exists) or Vue (element has `__vueParentComponent`). Otherwise: fallback.
+2. Detect framework: Angular (`window.ng` exists; production builds only have `[ng-version]`) or Vue (an app root with `__vue_app__`; dev mode when its components have `type.__file`). Otherwise: fallback.
 3. For each selector, find the owning component:
-   - Angular: `ng.getOwningComponent(el)` → class name → find `class <Name>` in `projectDir` → read `templateUrl` (or inline `template`).
-   - Vue: component `type.__file` → `.vue` file path.
+   - Angular: `ng.getOwningComponent(el)` → component selector and class name (dev builds add a `_` prefix) → find the `@Component` in `projectDir` → read `templateUrl` (or inline `template`).
+   - Vue: the deepest component instance (walked from the app root) whose rendered DOM contains the element — static template parts have no `__vueParentComponent` — → `type.__file` → `.vue` file path.
 4. Find the line in the template by matching tag, `id`, classes, text and attributes.
 5. If `resultFile` was given: write `sourceFile` and `sourceConfidence` into each matching issue in that file.
 6. Close the browser — always.
@@ -266,7 +266,7 @@ Every audit tool returns JSON (`AuditResult`) and saves it to a result file.
 | `sourceFile` | string \| null                    | e.g. `src/app/login/login.component.html:18` |
 | `confidence` | `"high" \| "medium" \| "low"`     | How sure the line match is                   |
 
-Plus `updatedResultFile` (string | null) — the result file that was updated, if any.
+Plus `updatedResultFile` (string | null) — the result file that was updated, if any — and `notes` (string[]) — warnings such as the dev-mode message below.
 
 **Confidence rules:**
 
