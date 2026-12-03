@@ -100,6 +100,34 @@ describe('mergeResults', () => {
     }
   });
 
+  it('keeps the same issue on different pages as separate rows', () => {
+    const login = result('http://app/login', '2026-12-01T09:00:00+09:00', [
+      issue('image-alt::img', 'critical'),
+    ]);
+    const signup = result('http://app/signup', '2026-12-02T09:00:00+09:00', [
+      issue('image-alt::img', 'critical'),
+    ]);
+    const report = mergeResults([login, signup], { generatedAt: GENERATED });
+    expect(report.issues.map((i) => [i.sNo, i.page, i.id])).toEqual([
+      [1, 'http://app/login', 'image-alt::img'],
+      [2, 'http://app/signup', 'image-alt::img'],
+    ]);
+    expect(report.summary.total).toBe(2);
+  });
+
+  it('merges an audit and a keyboard audit of the same page', () => {
+    const axe = result('http://app/login', '2026-12-01T09:00:00+09:00', [
+      issue('button-name::#go', 'critical'),
+    ]);
+    const keyboard = result('http://app/login', '2026-12-01T09:05:00+09:00', [
+      issue('keyboard-trap::#modal', 'critical', { foundBy: 'keyboard' }),
+      issue('button-name::#go', 'critical'),
+    ]);
+    const report = mergeResults([axe, keyboard], { generatedAt: GENERATED });
+    expect(report.issues.map((i) => i.id)).toEqual(['button-name::#go', 'keyboard-trap::#modal']);
+    expect(report.issues.every((i) => i.page === 'http://app/login')).toBe(true);
+  });
+
   it('keeps the input order within the same severity', () => {
     const a = result('http://a', '2026-12-01T09:00:00+09:00', [
       issue('r::#1', 'serious'),

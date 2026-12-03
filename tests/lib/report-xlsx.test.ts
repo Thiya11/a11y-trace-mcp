@@ -74,6 +74,7 @@ describe('buildXlsxReport', () => {
     expect(header.slice(1)).toEqual([...ISSUE_COLUMNS]);
     expect(ISSUE_COLUMNS).toEqual([
       'S.No',
+      'Page',
       'Severity',
       'Rule',
       'WCAG',
@@ -97,19 +98,20 @@ describe('buildXlsxReport', () => {
   it('fills each issue row', () => {
     const row = sheet('Issues').getRow(2);
     expect(row.getCell(1).value).toBe(1);
-    expect(row.getCell(2).value).toBe('critical');
-    expect(row.getCell(3).value).toBe('button-name');
-    expect(row.getCell(4).value).toBe('4.1.2');
-    expect(row.getCell(9).value).toBe('form > button.icon-btn');
-    expect(row.getCell(11).value).toBe('src/app/login/login.component.html:18');
-    expect(row.getCell(12).value).toBe('high');
-    expect(row.getCell(13).value).toBe('axe');
+    expect(row.getCell(2).value).toBe('http://localhost:4200/login');
+    expect(row.getCell(3).value).toBe('critical');
+    expect(row.getCell(4).value).toBe('button-name');
+    expect(row.getCell(5).value).toBe('4.1.2');
+    expect(row.getCell(10).value).toBe('form > button.icon-btn');
+    expect(row.getCell(12).value).toBe('src/app/login/login.component.html:18');
+    expect(row.getCell(13).value).toBe('high');
+    expect(row.getCell(14).value).toBe('axe');
     // Nulls become empty cells, not the text "null".
-    expect(row.getCell(8).value).toBeNull();
+    expect(row.getCell(9).value).toBeNull();
   });
 
   it('makes the reference a clickable link', () => {
-    expect(sheet('Issues').getCell('G2').value).toEqual({
+    expect(sheet('Issues').getCell('H2').value).toEqual({
       text: 'https://dequeuniversity.com/rules/axe/4.14/button-name',
       hyperlink: 'https://dequeuniversity.com/rules/axe/4.14/button-name',
     });
@@ -117,7 +119,7 @@ describe('buildXlsxReport', () => {
 
   it('colours the severity cells', () => {
     const colours = [2, 3, 4, 5].map(
-      (r) => (sheet('Issues').getCell(r, 2).fill as ExcelJS.FillPattern).fgColor?.argb,
+      (r) => (sheet('Issues').getCell(r, 3).fill as ExcelJS.FillPattern).fgColor?.argb,
     );
     expect(colours).toEqual([
       SEVERITY_FILLS.critical,
@@ -131,7 +133,7 @@ describe('buildXlsxReport', () => {
   it('freezes the header row and adds filters', () => {
     const ws = sheet('Issues');
     expect(ws.views[0]).toMatchObject({ state: 'frozen', ySplit: 1 });
-    expect(ws.autoFilter).toBe('A1:N1');
+    expect(ws.autoFilter).toBe('A1:O1');
   });
 
   it('embeds screenshots in the Screenshot column, scaled to fit', () => {
@@ -144,15 +146,15 @@ describe('buildXlsxReport', () => {
       }))
       .sort((a, b) => a.row - b.row);
     expect(placed).toEqual([
-      { col: 13, row: 1, size: { width: 240, height: 60 } },
-      { col: 13, row: 2, size: { width: 60, height: 40 } },
+      { col: 14, row: 1, size: { width: 240, height: 60 } },
+      { col: 14, row: 2, size: { width: 60, height: 40 } },
     ]);
     expect(workbook.getImage(Number(images[0]?.imageId)).extension).toBe('png');
   });
 
   it('says when a screenshot file is missing and leaves the cell empty when there is none', () => {
-    expect(sheet('Issues').getCell('N4').value).toBe('Screenshot not found');
-    expect(sheet('Issues').getCell('N5').value).toBeNull();
+    expect(sheet('Issues').getCell('O4').value).toBe('Screenshot not found');
+    expect(sheet('Issues').getCell('O5').value).toBeNull();
   });
 
   it('fills the Summary sheet', () => {
@@ -182,6 +184,6 @@ describe('buildXlsxReport', () => {
     if (first) first.referenceUrl = 'javascript:alert(1)';
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(toExcelBuffer(await buildXlsxReport(unsafe, new Map())));
-    expect(wb.getWorksheet('Issues')?.getCell('G2').value).toBe('javascript:alert(1)');
+    expect(wb.getWorksheet('Issues')?.getCell('H2').value).toBe('javascript:alert(1)');
   });
 });

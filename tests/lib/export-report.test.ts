@@ -15,6 +15,7 @@ const NOW = (): Date => new Date(2026, 11, 3, 10, 0, 0);
 
 type Expected = {
   totalIssues: number;
+  page: string;
   sheets: string[];
   issueRows: { sNo: number; severity: string; rule: string; screenshot: string }[];
   images: { row: number; width: number; height: number }[];
@@ -62,9 +63,10 @@ describe('exportReport', () => {
     expected.issueRows.forEach((row, i) => {
       const r = issues?.getRow(i + 2);
       expect(r?.getCell(1).value).toBe(row.sNo);
-      expect(r?.getCell(2).value).toBe(row.severity);
-      expect(r?.getCell(3).value).toBe(row.rule);
-      if (row.screenshot !== 'image') expect(r?.getCell(14).value ?? '').toBe(row.screenshot);
+      expect(r?.getCell(2).value).toBe(expected.page);
+      expect(r?.getCell(3).value).toBe(row.severity);
+      expect(r?.getCell(4).value).toBe(row.rule);
+      if (row.screenshot !== 'image') expect(r?.getCell(15).value ?? '').toBe(row.screenshot);
     });
     const images = (issues?.getImages() ?? []) as unknown as LoadedImage[];
     expect(
@@ -198,7 +200,7 @@ describe('exportReport', () => {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(toExcelBuffer(await readFile(join(projectDir, out.files[0] ?? ''))));
     expect(wb.getWorksheet('Issues')?.getImages()).toHaveLength(0);
-    expect(wb.getWorksheet('Issues')?.getCell('N2').value).toBe('Screenshot not found');
+    expect(wb.getWorksheet('Issues')?.getCell('O2').value).toBe('Screenshot not found');
     const md = await readFile(join(projectDir, out.files[1] ?? ''), 'utf8');
     expect(md).not.toContain('secret.png');
   });

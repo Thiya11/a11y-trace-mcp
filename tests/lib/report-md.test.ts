@@ -66,6 +66,11 @@ describe('renderMarkdownReport', () => {
     );
   });
 
+  it('shows which page each issue is on', () => {
+    const pageLines = md.split('\n').filter((line) => line.startsWith('- **Page:**'));
+    expect(pageLines).toEqual(Array(4).fill('- **Page:** `http://localhost:4200/login`'));
+  });
+
   it('links the reference and shows the source file', () => {
     expect(md).toContain(
       '[https://dequeuniversity.com/rules/axe/4.14/button-name](<https://dequeuniversity.com/rules/axe/4.14/button-name>)',

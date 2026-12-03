@@ -1,7 +1,6 @@
 // Markdown report (SPEC section 4, export_report). Lives in a11y-reports/, so image links are
 // relative to that folder.
-import type { Issue } from '../types.js';
-import type { MergedReport } from './report-merge.js';
+import type { MergedReport, ReportIssue } from './report-merge.js';
 import { SEVERITY_ORDER } from './report.js';
 
 const REPORTS_PREFIX = 'a11y-reports/';
@@ -66,10 +65,11 @@ function formatSolution(text: string): string {
 
 const capitalize = (word: string): string => (word[0]?.toUpperCase() ?? '') + word.slice(1);
 
-function issueSection(issue: Issue, hasScreenshot: boolean): string {
+function issueSection(issue: ReportIssue, hasScreenshot: boolean): string {
   const lines = [
     `### ${issue.sNo}. ${escapeMarkdown(issue.rule)} (${issue.severity})`,
     '',
+    `- **Page:** ${inlineCode(issue.page)}`,
     `- **Severity:** ${issue.severity}`,
     `- **WCAG:** ${issue.wcag.length ? issue.wcag.join(', ') : 'none'}`,
     `- **Selector:** ${inlineCode(issue.selector)}`,
