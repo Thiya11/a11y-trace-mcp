@@ -66,3 +66,11 @@ export type AuditResult = {
   /** Warnings/info; empty if none. */
   notes: string[];
 };
+
+/** What `export_report` returns (SPEC section 4). */
+export type ExportReportResult = {
+  /** Report files written, relative to the project, e.g. `a11y-reports/report-20261201-1722.xlsx`. */
+  files: string[];
+  /** Issues in the report after removing duplicates. */
+  totalIssues: number;
+};
