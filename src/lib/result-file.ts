@@ -1,5 +1,5 @@
 // Saving and loading AuditResult files under ./a11y-reports/results/.
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, posix, resolve } from 'node:path';
 import { z } from 'zod';
 import type { AuditResult } from '../types.js';
@@ -105,6 +105,28 @@ export async function saveAuditResult(projectDir: string, result: AuditResult): 
     throw error;
   }
   return target;
+}
+
+/**
+ * Replaces an existing result file (map_to_source adds source files to it). Written to a
+ * temporary file first and then renamed, so a crash never leaves a half-written result.
+ */
+export async function updateAuditResult(
+  absolutePath: string,
+  result: AuditResult,
+): Promise<string> {
+  if (!(await exists(absolutePath))) {
+    throw new ResultFileError(`Result file not found: ${absolutePath}. Run audit first.`);
+  }
+  const temporary = `${absolutePath}.${process.pid}.${Date.now()}.tmp`;
+  try {
+    await writeFile(temporary, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
+    await rename(temporary, absolutePath);
+  } catch (error) {
+    await rm(temporary, { force: true });
+    throw error;
+  }
+  return absolutePath;
 }
 
 const severitySchema = z.enum(['critical', 'serious', 'moderate', 'minor']);
