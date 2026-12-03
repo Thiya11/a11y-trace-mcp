@@ -3,6 +3,8 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import type { AuditDeps } from './lib/audit.js';
+import { registerAuditTool } from './tools/audit.js';
 
 const SERVER_NAME = 'a11y-trace-mcp';
 
@@ -13,13 +15,17 @@ function readVersion(): string {
   return pkg.version ?? '0.0.0';
 }
 
-export function createServer(): McpServer {
-  // Declaring the tools capability up front lets clients call tools/list
-  // even before any tools are registered.
-  return new McpServer(
+export type ServerOptions = Partial<AuditDeps>;
+
+/** Builds the server and registers every tool. `projectDir` defaults to the current working directory. */
+export function createServer(options: ServerOptions = {}): McpServer {
+  const server = new McpServer(
     { name: SERVER_NAME, version: readVersion() },
     { capabilities: { tools: {} } },
   );
+  const deps: AuditDeps = { ...options, projectDir: options.projectDir ?? process.cwd() };
+  registerAuditTool(server, deps);
+  return server;
 }
 
 async function main(): Promise<void> {

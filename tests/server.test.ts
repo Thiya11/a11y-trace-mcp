@@ -25,9 +25,21 @@ describe('server', () => {
     expect(c.getServerVersion()).toMatchObject({ name: 'a11y-trace-mcp' });
   });
 
-  it('lists zero tools', async () => {
+  it('lists the audit tool with its inputs', async () => {
     const c = await connect();
     const result = await c.listTools();
-    expect(result.tools).toEqual([]);
+    expect(result.tools.map((t) => t.name)).toEqual(['audit']);
+    const properties = Object.keys(result.tools[0]?.inputSchema.properties ?? {});
+    expect(properties).toEqual(
+      expect.arrayContaining([
+        'url',
+        'filePath',
+        'html',
+        'tags',
+        'screenshots',
+        'waitFor',
+        'timeoutMs',
+      ]),
+    );
   });
 });
