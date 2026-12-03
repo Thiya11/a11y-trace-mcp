@@ -173,7 +173,7 @@ Every audit tool returns JSON (`AuditResult`) and saves it to a result file.
 - Page didn't load / timeout → "Could not load <url> within <timeoutMs>ms. Is your dev server running?"
 - `waitFor` selector never appeared → "Selector <selector> not found; check it or remove waitFor."
 - File not found or outside project → "File not found: <path>. Use a path inside the project."
-- Chromium not installed → "Run `npx playwright install chromium`."
+- Chromium not installed → "Run `npx -y a11y-trace-mcp install-browser` to download the matching Chromium." (`npx playwright install chromium` may fetch a Chromium that does not match the bundled Playwright.)
   **Limits:**
 
 - Audits one page only; never follows links or crawls.
@@ -390,6 +390,7 @@ Each milestone: own branch → plan → fixtures/tests first → implementation 
 - `docs/` site on GitHub Pages.
 - `.claude-plugin/`: plugin + `marketplace.json`; passes `claude plugin validate`.
 - `npm pack --dry-run` shows only `dist/`, README, LICENSE.
+- `a11y-trace-mcp install-browser` subcommand: one-time download of the Chromium that matches the bundled Playwright (user-run; the server itself never downloads).
   **Done when:** a fresh machine can install with `npx -y a11y-trace-mcp` and run all four tools from Claude Code. (Publishing is done by the human.)
 
 ## 6. Out of scope (v1)
