@@ -15,7 +15,9 @@ describe('describeLaunchFailure', () => {
     );
     const mapped = describeLaunchFailure(error);
     expect(mapped).toBeInstanceOf(UserFacingError);
-    expect(mapped.message).toBe('Run `npx playwright install chromium`.');
+    expect(mapped.message).toBe(
+      'Run `npx -y a11y-trace-mcp install-browser` to download the matching Chromium.',
+    );
   });
 
   it('passes other launch errors through unchanged', () => {

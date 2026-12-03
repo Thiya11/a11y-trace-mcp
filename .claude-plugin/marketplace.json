@@ -1,0 +1,17 @@
+{
+  "name": "a11y-trace-mcp",
+  "description": "Marketplace for the a11y-trace accessibility plugin.",
+  "owner": {
+    "name": "a11y-trace-mcp contributors",
+    "url": "https://github.com/Thiya11/a11y-trace-mcp"
+  },
+  "plugins": [
+    {
+      "name": "a11y-trace",
+      "source": "./",
+      "description": "Accessibility audits for local web apps: axe-core, keyboard/focus, Angular/Vue source mapping, Excel/Markdown reports.",
+      "category": "development",
+      "tags": ["accessibility", "a11y", "wcag", "testing"]
+    }
+  ]
+}

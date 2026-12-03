@@ -1,0 +1,4 @@
+# GitHub Pages (Settings -> Pages -> Deploy from branch: main, folder: /docs).
+title: a11y-trace-mcp
+description: Accessibility audits for the web app you are building — and which file to fix.
+theme: jekyll-theme-cayman
