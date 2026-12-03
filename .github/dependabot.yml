@@ -1,0 +1,31 @@
+# Weekly dependency update PRs. Every PR still has to pass CI before it can be merged.
+version: 2
+updates:
+  # The package itself (runtime and dev dependencies).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # One PR for all minor/patch updates; major updates get their own PR to review.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # The actions used in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']
+
+# The Angular and Vue apps in tests/fixtures/apps are pinned on purpose: an upgrade can move
+# template lines that the e2e tests expect, so they are updated by hand.

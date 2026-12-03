@@ -131,7 +131,7 @@ npm run test:e2e    # browser tests, including real Angular 22 and Vue fixture a
 
 The e2e suite starts the fixture apps in `tests/fixtures/apps/` (installed automatically on first run). Angular 22's CLI needs **Node 22.22.3+, 24.15+ or 26+** for that suite; the MCP itself only needs Node 22+.
 
-See [`SPEC.md`](SPEC.md) for the design and [`CLAUDE.md`](CLAUDE.md) for the project rules.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the checks to run and how PRs work, [`SPEC.md`](SPEC.md) for the design and [`CLAUDE.md`](CLAUDE.md) for the project rules. To report a security problem, see [`SECURITY.md`](SECURITY.md).
 
 ## Contributors
 
@@ -139,7 +139,7 @@ Created and maintained by **[Thiyagu Arunachalam](https://github.com/Thiya11)**.
 
 Thanks to everyone who helps improve a11y-trace-mcp:
 
-<!-- Add yourself in your first PR: - [Your Name](https://github.com/your-username) — what you worked on -->
+<!-- Add yourself in your first PR (see CONTRIBUTING.md): - [Your Name](https://github.com/your-username) — what you worked on -->
 
 - _Your name here — contributions are welcome!_
 

@@ -1,0 +1,4 @@
+# The maintainer is asked to review every pull request.
+# Add more owners per path when the project has co-maintainers, e.g.:
+# /src/lib/source-mapper/ @Thiya11 @other-maintainer
+* @Thiya11
