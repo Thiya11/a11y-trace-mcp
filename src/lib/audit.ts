@@ -56,12 +56,18 @@ export function checkAuditUrl(url: string): string | null {
     : `Invalid URL: ${url}. Use http(s):// or a file path.`;
 }
 
+/**
+ * `\` -> `/` on every OS, so Windows-style paths (common from Windows users and LLMs) also work
+ * on Linux/macOS, where `\` would otherwise be read as part of a file name.
+ */
+const toForwardSlashes = (path: string): string => path.replaceAll('\\', '/');
+
 /** Absolute path of a file inside the project. Real paths (symlinks resolved) are used only for the check. */
 async function resolveProjectFile(filePath: string, projectDir: string): Promise<string> {
   const notFound = new UserFacingError(
     `File not found: ${filePath}. Use a path inside the project.`,
   );
-  const absolute = resolve(projectDir, filePath);
+  const absolute = resolve(projectDir, toForwardSlashes(filePath));
   try {
     const rel = relative(await realpath(projectDir), await realpath(absolute));
     if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) throw notFound;
@@ -87,7 +93,7 @@ export async function resolvePageSource(
     return {
       kind: 'url',
       url: pathToFileURL(file).href,
-      label: source.filePath.replaceAll('\\', '/'),
+      label: toForwardSlashes(source.filePath),
     };
   }
   return { kind: 'html', html: source.html, label: INLINE_HTML_LABEL };
