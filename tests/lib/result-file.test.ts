@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AuditResult } from '../../src/types.js';
 import {
-  allocateResultFile,
+  allocateRun,
   formatLocalIsoTimestamp,
   formatRunStamp,
   loadAuditResult,
@@ -70,24 +70,33 @@ describe('result files on disk', () => {
     await rm(projectDir, { recursive: true, force: true });
   });
 
-  describe('allocateResultFile', () => {
-    it('uses the run stamp with forward slashes', async () => {
-      expect(await allocateResultFile(projectDir, RUN_DATE)).toBe(
-        'a11y-reports/results/20261203-0905.json',
-      );
+  describe('allocateRun', () => {
+    it('uses the run stamp for the result file and screenshot folder, with forward slashes', async () => {
+      expect(await allocateRun(projectDir, RUN_DATE)).toEqual({
+        runId: '20261203-0905',
+        resultFile: 'a11y-reports/results/20261203-0905.json',
+        screenshotDir: 'a11y-reports/screenshots/20261203-0905',
+      });
     });
 
-    it('adds -2, -3… when a run in the same minute already exists', async () => {
+    it('adds -2, -3… when a result from the same minute already exists', async () => {
       const dir = join(projectDir, 'a11y-reports', 'results');
       await mkdir(dir, { recursive: true });
       await writeFile(join(dir, '20261203-0905.json'), '{}');
-      expect(await allocateResultFile(projectDir, RUN_DATE)).toBe(
-        'a11y-reports/results/20261203-0905-2.json',
-      );
+      expect(await allocateRun(projectDir, RUN_DATE)).toEqual({
+        runId: '20261203-0905-2',
+        resultFile: 'a11y-reports/results/20261203-0905-2.json',
+        screenshotDir: 'a11y-reports/screenshots/20261203-0905-2',
+      });
       await writeFile(join(dir, '20261203-0905-2.json'), '{}');
-      expect(await allocateResultFile(projectDir, RUN_DATE)).toBe(
-        'a11y-reports/results/20261203-0905-3.json',
-      );
+      expect((await allocateRun(projectDir, RUN_DATE)).runId).toBe('20261203-0905-3');
+    });
+
+    it('also skips a name whose screenshot folder already exists', async () => {
+      await mkdir(join(projectDir, 'a11y-reports', 'screenshots', '20261203-0905'), {
+        recursive: true,
+      });
+      expect((await allocateRun(projectDir, RUN_DATE)).runId).toBe('20261203-0905-2');
     });
   });
 
@@ -117,7 +126,7 @@ describe('result files on disk', () => {
 
   describe('loadAuditResult', () => {
     it('loads a saved result back identical', async () => {
-      const result = sampleResult(await allocateResultFile(projectDir, RUN_DATE));
+      const result = sampleResult((await allocateRun(projectDir, RUN_DATE)).resultFile);
       await saveAuditResult(projectDir, result);
       expect(await loadAuditResult(result.resultFile, projectDir)).toEqual(result);
     });

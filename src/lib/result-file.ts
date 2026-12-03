@@ -3,12 +3,15 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, posix, resolve } from 'node:path';
 import { z } from 'zod';
 import type { AuditResult } from '../types.js';
+import { UserFacingError } from './errors.js';
 
 /** Results folder, relative to the project root. Always forward slashes (SPEC open question #8). */
 export const RESULTS_DIR = 'a11y-reports/results';
+/** Screenshots folder, relative to the project root; one sub-folder per run. */
+export const SCREENSHOTS_DIR = 'a11y-reports/screenshots';
 
 /** Thrown for any result-file problem; the message says how to fix it. */
-export class ResultFileError extends Error {
+export class ResultFileError extends UserFacingError {
   override name = 'ResultFileError';
 }
 
@@ -43,16 +46,32 @@ async function exists(path: string): Promise<boolean> {
   }
 }
 
+export type RunPaths = {
+  /** `<YYYYMMDD-HHmm>`, or `<YYYYMMDD-HHmm>-2`, `-3`… for later runs in the same minute. */
+  runId: string;
+  /** `a11y-reports/results/<runId>.json` */
+  resultFile: string;
+  /** `a11y-reports/screenshots/<runId>` */
+  screenshotDir: string;
+};
+
 /**
- * Picks a free result path for a run: `a11y-reports/results/<stamp>.json`, or
- * `<stamp>-2.json`, `<stamp>-3.json`… if a run in the same minute already exists.
+ * Picks a free run name so runs never overwrite each other: neither the result file
+ * nor the screenshot folder for that name may already exist.
  */
-export async function allocateResultFile(projectDir: string, date: Date): Promise<string> {
+export async function allocateRun(projectDir: string, date: Date): Promise<RunPaths> {
   const stamp = formatRunStamp(date);
   for (let n = 1; ; n += 1) {
-    const name = n === 1 ? `${stamp}.json` : `${stamp}-${n}.json`;
-    const relative = `${RESULTS_DIR}/${name}`;
-    if (!(await exists(join(projectDir, relative)))) return relative;
+    const runId = n === 1 ? stamp : `${stamp}-${n}`;
+    const run: RunPaths = {
+      runId,
+      resultFile: `${RESULTS_DIR}/${runId}.json`,
+      screenshotDir: `${SCREENSHOTS_DIR}/${runId}`,
+    };
+    const taken =
+      (await exists(join(projectDir, run.resultFile))) ||
+      (await exists(join(projectDir, run.screenshotDir)));
+    if (!taken) return run;
   }
 }
 
@@ -80,7 +99,7 @@ export async function saveAuditResult(projectDir: string, result: AuditResult): 
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
       throw new ResultFileError(
-        `Result file already exists: ${result.resultFile}. Use allocateResultFile() to get a new name.`,
+        `Result file already exists: ${result.resultFile}. Use allocateRun() to get a new name.`,
       );
     }
     throw error;
