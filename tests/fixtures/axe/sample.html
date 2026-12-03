@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Sample login page with known accessibility issues</title>
+    <style>
+      body { font-family: sans-serif; background: #ffffff; }
+      .hint { color: #aaaaaa; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sign in</h1>
+      <img src="logo.png" />
+      <form>
+        <input type="text" id="username" />
+        <input type="password" />
+        <p id="password-hint" class="hint">At least 8 characters</p>
+        <button class="icon-btn"><svg width="16" height="16"></svg></button>
+        <button type="submit">Sign in</button>
+      </form>
+      <a class="promo" href="/campaign?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=winter-sale-2026&amp;utm_content=header-banner-variant-b&amp;utm_term=accessibility-tools&amp;ref=homepage-top-navigation-bar-promo-slot"
+         data-tracking-id="promo-banner-winter-sale-2026-header-variant-b-homepage-top-navigation"
+         data-analytics="click:promo-banner;section:header;position:1;campaign:winter-sale-2026"><img src="sale.png" /></a>
+    </main>
+  </body>
+</html>
