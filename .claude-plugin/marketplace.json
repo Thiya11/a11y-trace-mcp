@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "a11y-trace",
-      "source": "./",
+      "source": "./plugin",
       "description": "Accessibility audits for local web apps: axe-core, keyboard/focus, Angular/Vue source mapping, Excel/Markdown reports.",
       "category": "development",
       "tags": ["accessibility", "a11y", "wcag", "testing"]

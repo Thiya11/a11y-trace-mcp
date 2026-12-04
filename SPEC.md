@@ -388,7 +388,7 @@ Each milestone: own branch → plan → fixtures/tests first → implementation 
 
 - README: one-line install, tool list, example prompts, screenshots of a report.
 - `docs/` site on GitHub Pages.
-- `.claude-plugin/`: plugin + `marketplace.json`; passes `claude plugin validate`.
+- `plugin/` (plugin + icon) and `.claude-plugin/marketplace.json`; passes `claude plugin validate`.
 - `npm pack --dry-run` shows only `dist/`, README, LICENSE.
 - `a11y-trace-mcp install-browser` subcommand: one-time download of the Chromium that matches the bundled Playwright (user-run; the server itself never downloads).
   **Done when:** a fresh machine can install with `npx -y a11y-trace-mcp` and run all four tools from Claude Code. (Publishing is done by the human.)
