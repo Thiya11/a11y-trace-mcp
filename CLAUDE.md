@@ -47,7 +47,8 @@
 - `tests/` - Vitest tests. mirroring `src/` structure.
 - `tests/fixtures/` - broken HTML pages + `*.expected.json` listing the issues each must produce.
 - `docs/` - user docs (GitHub Pages).
-- `.claude-plugin/` - plugin + marketplace.json.
+- `.claude-plugin/marketplace.json` - Claude Code marketplace (points to `plugin/`).
+- `plugin/` - Claude plugin for the directory (plugin.json, icon, listing README). Keep its versions in sync with package.json
 
 # Coding Standards & Conventions
 
